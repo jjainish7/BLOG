@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+
+{% for post in posts.items %}
+
+<div class="card mb-4 p-3">
+
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.content }}</p>
+
+    <small>By {{ post.author.username }}</small>
+    <br><br>
+
+    <!-- ❤️ LIKE BUTTON -->
+    <a href="{{ url_for('posts.like_post', post_id=post.id) }}" class="btn btn-outline-danger btn-sm">
+        ❤️ Like ({{ post.likes|length }})
+    </a>
+
+    <hr>
+
+    <!-- 💬 COMMENT BOX -->
+    <form action="{{ url_for('posts.comment', post_id=post.id) }}" method="POST">
+        <input type="text" name="comment" class="form-control mb-2"
+               placeholder="Write comment (max 250 words)">
+        <button class="btn btn-primary btn-sm">Comment</button>
+    </form>
+
+    <!-- COMMENTS -->
+    {% for comment in post.comments %}
+        <p><b>User {{ comment.user_id }}:</b> {{ comment.content }}</p>
+    {% endfor %}
+
+    <!-- 🗑 ADMIN DELETE -->
+    {% if current_user.is_admin %}
+    <form action="{{ url_for('posts.delete_post', post_id=post.id) }}" method="POST">
+        <button class="btn btn-danger btn-sm mt-2">Delete</button>
+    </form>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

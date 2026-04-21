@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="content-section">
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4">Create New Post</legend>
+
+            <!-- TITLE -->
+            <div class="form-group">
+                {{ form.title.label(class="form-control-label") }}
+
+                {% if form.title.errors %}
+                    {{ form.title(class="form-control form-control-lg is-invalid") }}
+                    <div class="invalid-feedback">
+                        {% for error in form.title.errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form.title(class="form-control form-control-lg") }}
+                {% endif %}
+            </div>
+
+            <!-- CONTENT -->
+            <div class="form-group">
+                {{ form.content.label(class="form-control-label") }}
+
+                {% if form.content.errors %}
+                    {{ form.content(id="content", class="form-control form-control-lg is-invalid") }}
+                {% else %}
+                    {{ form.content(id="content", class="form-control form-control-lg") }}
+                {% endif %}
+
+                <!-- WORD COUNTER -->
+                <small id="wordCount" class="text-muted">Words: 0 / 1000</small>
+            </div>
+
+        </fieldset>
+
+        <!-- SUBMIT -->
+        <div class="form-group">
+            {{ form.submit(class="btn btn-success") }}
+        </div>
+    </form>
+</div>
+
+<!-- JS WORD COUNT -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const contentBox = document.getElementById("content");
+    const wordCount = document.getElementById("wordCount");
+
+    contentBox.addEventListener("input", function () {
+        let words = this.value.trim().split(/\s+/).filter(Boolean).length;
+        wordCount.innerText = "Words: " + words + " / 1000";
+
+        if (words > 1000) {
+            wordCount.style.color = "red";
+        } else {
+            wordCount.style.color = "gray";
+        }
+    });
+});
+</script>
+
+{% endblock content %}
